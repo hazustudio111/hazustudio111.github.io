@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>サポート / Support — ナンプレ (Sudoku)</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1b1f27;
+    --ink-soft: #4b5563;
+    --muted: #64707f;
+    --line: #e2e6ec;
+    --accent: #2e5aac;
+    --accent-soft: #e8eefb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161b;
+      --panel: #1b1e25;
+      --ink: #eef0f4;
+      --ink-soft: #c3c9d3;
+      --muted: #93a0b1;
+      --line: #2b2f38;
+      --accent: #7fa6ec;
+      --accent-soft: #1f2a3d;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .grid-mark {
+    display: grid;
+    grid-template-columns: repeat(3, 6px);
+    grid-template-rows: repeat(3, 6px);
+    gap: 3px;
+    flex: none;
+  }
+  .grid-mark span {
+    width: 6px;
+    height: 6px;
+    border-radius: 1.5px;
+    background: var(--accent);
+  }
+  .grid-mark span:nth-child(5) { background: transparent; }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .lang-toggle button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .lang-toggle button.active {
+    background: var(--panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .lang-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .lead {
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+
+  .faq-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .faq-item:first-of-type { border-top: none; padding-top: 0; }
+
+  .faq-item h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .faq-item p {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .contact-box {
+    margin-top: 40px;
+    padding: 20px 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .contact-box .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .contact-box p {
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .contact-box a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  footer.bottom {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="grid-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-name">ナンプレ / Sudoku</span>
+      </div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btn-ja" role="tab" aria-selected="true" class="active">JA</button>
+        <button id="btn-en" role="tab" aria-selected="false">EN</button>
+      </div>
+    </header>
+
+    <section id="doc-ja" class="doc">
+      <h1>サポート</h1>
+      <p class="lead">よくある質問と、お問い合わせ先をまとめました。</p>
+
+      <div class="faq-item">
+        <h2>数字表示モード（通常・漢字・魚）はどこで切り替えられますか？</h2>
+        <p>タイトル画面上部のボタンか、プレイ中の歯車アイコンから開ける設定画面で、いつでも切り替えられます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>魚モードのふりがなが表示されません</h2>
+        <p>数字パッド（下部の1〜9ボタン）は魚モード中は常にふりがなが表示されます。盤面のマス側のふりがなは、設定画面の「盤面のふりがな表示」をONにすると表示されます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>ヒントはどうやって増やしますか？</h2>
+        <p>プレイ画面のヒントボタン（電球アイコン）をタップし、短い広告を最後まで視聴すると1個獲得できます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>広告を消すにはどうすればいいですか？</h2>
+        <p>設定画面の「広告を削除」から購入できます（買い切り、一度購入すればずっと有効です）。機種変更後などは、同じ画面の「購入を復元」をタップしてください。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>ベストタイムはどこで確認できますか？</h2>
+        <p>難易度選択画面で、各難易度の行にこれまでのベストタイムが表示されます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>途中でアプリを閉じても大丈夫ですか？</h2>
+        <p>はい。中断したところから自動的に再開できます。タイトル画面に「続きから」ボタンが表示されます。</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>上記で解決しない不具合報告・ご要望は、こちらまでお気軽にご連絡ください。</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-en" class="doc" hidden>
+      <h1>Support</h1>
+      <p class="lead">Frequently asked questions, and how to reach us.</p>
+
+      <div class="faq-item">
+        <h2>Where do I switch digit display modes (Normal, Kanji, Fish)?</h2>
+        <p>You can switch anytime from the buttons at the top of the title screen, or from Settings (the gear icon while playing).</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>I don't see furigana readings in Fish Mode</h2>
+        <p>The number pad at the bottom always shows furigana while Fish Mode is active. Readings on the board itself only appear when "Show Board Readings" is turned on in Settings.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>How do I get more hints?</h2>
+        <p>Tap the hint button (lightbulb icon) during a game and watch a short ad to completion to earn one hint.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>How do I remove ads?</h2>
+        <p>Purchase "Remove Ads" from the Settings screen — it's a one-time purchase that lasts forever. If you switch devices, tap "Restore Purchases" on the same screen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Where can I see my best times?</h2>
+        <p>Your best time for each difficulty is shown next to it on the difficulty selection screen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Is it safe to close the app mid-game?</h2>
+        <p>Yes — your progress is saved automatically. You'll see a "Continue" button on the title screen next time you open the app.</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>If this didn't answer your question, or you'd like to report a bug or request a feature, please reach out.</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      &copy; 2026 Shunsuke Takasu (Hazu Studio)
+    </footer>
+  </div>
+
+  <script>
+    var jaBtn = document.getElementById('btn-ja');
+    var enBtn = document.getElementById('btn-en');
+    var jaDoc = document.getElementById('doc-ja');
+    var enDoc = document.getElementById('doc-en');
+
+    function showLang(lang) {
+      var isJa = lang === 'ja';
+      jaDoc.hidden = !isJa;
+      enDoc.hidden = isJa;
+      jaBtn.classList.toggle('active', isJa);
+      enBtn.classList.toggle('active', !isJa);
+      jaBtn.setAttribute('aria-selected', String(isJa));
+      enBtn.setAttribute('aria-selected', String(!isJa));
+      document.documentElement.lang = lang;
+    }
+
+    jaBtn.addEventListener('click', function () { showLang('ja'); });
+    enBtn.addEventListener('click', function () { showLang('en'); });
+  </script>
+</body>
+</html>
