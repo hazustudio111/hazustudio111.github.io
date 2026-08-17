@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>サポート / Support / 支持 — 何が出るかな？ (What Will It Be?)</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1b1f27;
+    --ink-soft: #4b5563;
+    --muted: #64707f;
+    --line: #e2e6ec;
+    --accent: #b3532c;
+    --accent-soft: #f7e8e0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161b;
+      --panel: #1b1e25;
+      --ink: #eef0f4;
+      --ink-soft: #c3c9d3;
+      --muted: #93a0b1;
+      --line: #2b2f38;
+      --accent: #e8946c;
+      --accent-soft: #33251f;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .die-mark {
+    display: grid;
+    grid-template-columns: repeat(3, 6px);
+    grid-template-rows: repeat(3, 6px);
+    gap: 3px;
+    flex: none;
+  }
+  .die-mark span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+  }
+  .die-mark span:nth-child(1),
+  .die-mark span:nth-child(3),
+  .die-mark span:nth-child(5),
+  .die-mark span:nth-child(7),
+  .die-mark span:nth-child(9) {
+    background: var(--accent);
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .lang-toggle button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .lang-toggle button.active {
+    background: var(--panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .lang-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .lead {
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+
+  .faq-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .faq-item:first-of-type { border-top: none; padding-top: 0; }
+
+  .faq-item h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .faq-item p {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .contact-box {
+    margin-top: 40px;
+    padding: 20px 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .contact-box .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .contact-box p {
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .contact-box a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  footer.bottom {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="die-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-name">何が出るかな？ / What Will It Be?</span>
+      </div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btn-ja" role="tab" aria-selected="true" class="active">JA</button>
+        <button id="btn-en" role="tab" aria-selected="false">EN</button>
+        <button id="btn-zh" role="tab" aria-selected="false">中文</button>
+      </div>
+    </header>
+
+    <section id="doc-ja" class="doc">
+      <h1>サポート</h1>
+      <p class="lead">アプリの概要と、お問い合わせ先をまとめました。</p>
+
+      <div class="faq-item">
+        <h2>「何が出るかな？」はどんなアプリですか？</h2>
+        <p>画面のサイコロを指で引っ張って離すと、サイコロが転がってトークテーマが1つ決まるアプリです。友人・家族との会話のきっかけや、一人での自己内省にご活用いただけます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>自分でサイコロの内容を作れますか？</h2>
+        <p>はい。ホーム画面から新しいサイコロを作成し、名前・6つのテーマ・カラーパレットを自由に設定できます。作成できる数に制限はありません。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>効果音を消すことはできますか？</h2>
+        <p>サイコロを振る画面の音アイコンから、いつでもON/OFFを切り替えられます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>作成したサイコロは保存されますか？</h2>
+        <p>はい。作成・編集したサイコロは端末内に自動保存され、アプリを閉じても消えません。「…」メニューからいつでも初期状態に戻すこともできます。</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>上記で解決しない不具合報告・ご要望は、こちらまでお気軽にご連絡ください。</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-en" class="doc" hidden>
+      <h1>Support</h1>
+      <p class="lead">A quick overview of the app, and how to reach us.</p>
+
+      <div class="faq-item">
+        <h2>What is "What Will It Be?"</h2>
+        <p>Pull the die down with your finger and let go — it rolls and lands on a talk topic. Great for sparking conversation with friends and family, or for quiet self-reflection on your own.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Can I create my own dice?</h2>
+        <p>Yes. From the Home screen you can create a new die with your own name, six themes, and a color palette. There's no limit on how many you can create.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Can I turn off the sound effects?</h2>
+        <p>You can toggle sound on/off anytime from the speaker icon on the dice-rolling screen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Are my custom dice saved?</h2>
+        <p>Yes. Dice you create or edit are saved automatically on your device and remain after closing the app. You can also reset everything to defaults from the "…" menu at any time.</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>If this didn't answer your question, or you'd like to report a bug or request a feature, please reach out.</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-zh" class="doc" hidden>
+      <h1>支持</h1>
+      <p class="lead">应用简介与联系方式。</p>
+
+      <div class="faq-item">
+        <h2>《会出什么呢？》是一款什么样的应用？</h2>
+        <p>用手指向下拖动骰子后松开，骰子会滚动并决定一个聊天话题。适合与朋友、家人聊天时使用，也适合独自进行自我反思。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>可以自己设置骰子的内容吗？</h2>
+        <p>可以。在主页可以创建新的骰子，自由设置名称、六个话题主题以及配色方案。创建数量没有限制。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>可以关闭音效吗？</h2>
+        <p>可以随时在掷骰子画面的音效图标处开启或关闭。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>创建的骰子会被保存吗？</h2>
+        <p>会的。您创建或编辑的骰子会自动保存在设备本地，关闭应用后依然保留。您也可以随时通过"…"菜单恢复到初始状态。</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>如果以上内容未能解决您的问题，或您想反馈问题、提出建议，欢迎随时联系我们。</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      &copy; 2026 Shunsuke Takasu (Hazu Studio)
+    </footer>
+  </div>
+
+  <script>
+    var buttons = {
+      ja: document.getElementById('btn-ja'),
+      en: document.getElementById('btn-en'),
+      zh: document.getElementById('btn-zh')
+    };
+    var docs = {
+      ja: document.getElementById('doc-ja'),
+      en: document.getElementById('doc-en'),
+      zh: document.getElementById('doc-zh')
+    };
+
+    function showLang(lang) {
+      Object.keys(docs).forEach(function (key) {
+        var isActive = key === lang;
+        docs[key].hidden = !isActive;
+        buttons[key].classList.toggle('active', isActive);
+        buttons[key].setAttribute('aria-selected', String(isActive));
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    }
+
+    Object.keys(buttons).forEach(function (lang) {
+      buttons[lang].addEventListener('click', function () { showLang(lang); });
+    });
+  </script>
+</body>
+</html>
