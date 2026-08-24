@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>サポート / Support / 支持 — DigiClock</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1b1f27;
+    --ink-soft: #4b5563;
+    --muted: #64707f;
+    --line: #e2e6ec;
+    --accent: #22c55e;
+    --accent-soft: #e5f9ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161b;
+      --panel: #1b1e25;
+      --ink: #eef0f4;
+      --ink-soft: #c3c9d3;
+      --muted: #93a0b1;
+      --line: #2b2f38;
+      --accent: #4ade80;
+      --accent-soft: #1c3325;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .clock-mark {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: none;
+  }
+  .clock-mark .seg {
+    width: 6px;
+    height: 14px;
+    border-radius: 1.5px;
+    background: var(--accent);
+  }
+  .clock-mark .colon {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .clock-mark .colon span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .lang-toggle button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .lang-toggle button.active {
+    background: var(--panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .lang-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .lead {
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+
+  .faq-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .faq-item:first-of-type { border-top: none; padding-top: 0; }
+
+  .faq-item h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .faq-item p {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .contact-box {
+    margin-top: 40px;
+    padding: 20px 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .contact-box .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .contact-box p {
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .contact-box a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  footer.bottom {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="clock-mark" aria-hidden="true">
+          <span class="seg"></span>
+          <span class="seg"></span>
+          <span class="colon"><span></span><span></span></span>
+          <span class="seg"></span>
+          <span class="seg"></span>
+        </span>
+        <span class="brand-name">DigiClock</span>
+      </div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btn-ja" role="tab" aria-selected="true" class="active">JA</button>
+        <button id="btn-en" role="tab" aria-selected="false">EN</button>
+        <button id="btn-zh" role="tab" aria-selected="false">中文</button>
+      </div>
+    </header>
+
+    <section id="doc-ja" class="doc">
+      <h1>サポート</h1>
+      <p class="lead">アプリの概要と、お問い合わせ先をまとめました。</p>
+
+      <div class="faq-item">
+        <h2>「DigiClock」はどんなアプリですか？</h2>
+        <p>DSEGフォントによる7セグメント風デジタル時計を、画面いっぱいに大きく表示するシンプルな時計アプリです。縦画面・横画面のどちらでも見やすい大きさで時刻を表示します。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>表示カラーを変更できますか？</h2>
+        <p>はい。時計画面下部の歯車アイコンから設定画面を開き、緑・赤・オレンジの3色からお好きなカラーを選択できます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>広告を消すことはできますか？</h2>
+        <p>設定画面の「広告を削除」から、買い切りのアプリ内課金で画面下部のバナー広告を完全に非表示にできます。一度購入すれば追加の支払いは発生しません。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>機種変更・再インストール後、購入した「広告を削除」は引き継げますか？</h2>
+        <p>はい。設定画面の「購入を復元」をタップし、購入時と同じApple IDでサインインしていれば、購入状況を復元できます。</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>上記で解決しない不具合報告・ご要望は、こちらまでお気軽にご連絡ください。</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-en" class="doc" hidden>
+      <h1>Support</h1>
+      <p class="lead">A quick overview of the app, and how to reach us.</p>
+
+      <div class="faq-item">
+        <h2>What is "DigiClock"?</h2>
+        <p>A simple digital clock app that displays the time in a large, DSEG-font seven-segment style, filling the width of the screen in both portrait and landscape.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Can I change the display color?</h2>
+        <p>Yes. Tap the gear icon at the bottom of the clock screen to open Settings, where you can choose from green, red, or orange.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Can I remove the ads?</h2>
+        <p>Yes. From Settings, "Remove Ads" is a one-time in-app purchase that permanently hides the banner ad at the bottom of the screen. No further payment is required after purchase.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>If I get a new device or reinstall the app, will my "Remove Ads" purchase carry over?</h2>
+        <p>Yes. Tap "Restore Purchases" in Settings while signed in with the same Apple ID you used to purchase, and your purchase will be restored.</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>If this didn't answer your question, or you'd like to report a bug or request a feature, please reach out.</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-zh" class="doc" hidden>
+      <h1>支持</h1>
+      <p class="lead">应用简介与联系方式。</p>
+
+      <div class="faq-item">
+        <h2>《DigiClock》是一款什么样的应用？</h2>
+        <p>这是一款简洁的数字时钟应用，使用 DSEG 字体呈现七段式数码显示，无论竖屏还是横屏都会以充满屏幕宽度的大字号显示时间。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>可以更改显示颜色吗？</h2>
+        <p>可以。点击时钟画面底部的齿轮图标打开设置，即可在绿色、红色、橙色三种颜色中自由选择。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>可以关闭广告吗？</h2>
+        <p>可以。在设置中的"移除广告"是一次性内购项目，购买后将永久隐藏屏幕底部的横幅广告，无需额外付费。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>更换设备或重新安装后，已购买的"移除广告"还能恢复吗？</h2>
+        <p>可以。使用购买时的同一 Apple ID 登录后，在设置中点击"恢复购买"即可恢复购买记录。</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>如果以上内容未能解决您的问题，或您想反馈问题、提出建议，欢迎随时联系我们。</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      &copy; 2026 Shunsuke Takasu (Hazu Studio)
+    </footer>
+  </div>
+
+  <script>
+    var buttons = {
+      ja: document.getElementById('btn-ja'),
+      en: document.getElementById('btn-en'),
+      zh: document.getElementById('btn-zh')
+    };
+    var docs = {
+      ja: document.getElementById('doc-ja'),
+      en: document.getElementById('doc-en'),
+      zh: document.getElementById('doc-zh')
+    };
+
+    function showLang(lang) {
+      Object.keys(docs).forEach(function (key) {
+        var isActive = key === lang;
+        docs[key].hidden = !isActive;
+        buttons[key].classList.toggle('active', isActive);
+        buttons[key].setAttribute('aria-selected', String(isActive));
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    }
+
+    Object.keys(buttons).forEach(function (lang) {
+      buttons[lang].addEventListener('click', function () { showLang(lang); });
+    });
+  </script>
+</body>
+</html>

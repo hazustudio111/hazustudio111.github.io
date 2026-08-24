@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>プライバシーポリシー / Privacy Policy / 隐私政策 — DigiClock</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1b1f27;
+    --ink-soft: #4b5563;
+    --muted: #64707f;
+    --line: #e2e6ec;
+    --accent: #22c55e;
+    --accent-soft: #e5f9ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161b;
+      --panel: #1b1e25;
+      --ink: #eef0f4;
+      --ink-soft: #c3c9d3;
+      --muted: #93a0b1;
+      --line: #2b2f38;
+      --accent: #4ade80;
+      --accent-soft: #1c3325;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .clock-mark {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: none;
+  }
+  .clock-mark .seg {
+    width: 6px;
+    height: 14px;
+    border-radius: 1.5px;
+    background: var(--accent);
+  }
+  .clock-mark .colon {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .clock-mark .colon span {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .lang-toggle button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .lang-toggle button.active {
+    background: var(--panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .lang-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .meta {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 40px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  section.doc h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 40px 0 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  section.doc h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  section.doc p, section.doc li {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  section.doc ul {
+    margin: 8px 0;
+    padding-left: 1.3em;
+  }
+  section.doc li + li { margin-top: 6px; }
+
+  section.doc a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+  }
+  section.doc a:hover { text-decoration-color: var(--accent); }
+
+  .contact-box {
+    margin-top: 8px;
+    padding: 16px 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .contact-box .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  footer.bottom {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="clock-mark" aria-hidden="true">
+          <span class="seg"></span>
+          <span class="seg"></span>
+          <span class="colon"><span></span><span></span></span>
+          <span class="seg"></span>
+          <span class="seg"></span>
+        </span>
+        <span class="brand-name">DigiClock</span>
+      </div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btn-ja" role="tab" aria-selected="true" class="active">JA</button>
+        <button id="btn-en" role="tab" aria-selected="false">EN</button>
+        <button id="btn-zh" role="tab" aria-selected="false">中文</button>
+      </div>
+    </header>
+
+    <section id="doc-ja" class="doc">
+      <h1>プライバシーポリシー</h1>
+      <div class="meta">最終更新日: 2026年8月24日</div>
+
+      <h2>はじめに</h2>
+      <p>本アプリは Shunsuke Takasu（屋号: Hazu Studio。以下「開発者」）が開発・運営するiOSアプリ「DigiClock」（以下「本アプリ」）です。本ポリシーでは、本アプリにおける利用者の情報の取り扱いについて説明します。本アプリはアカウント登録を必要とせず、開発者が氏名・メールアドレスなどの個人情報を直接収集することはありません。</p>
+
+      <h2>アプリ内で保存される情報</h2>
+      <p>表示カラーなどのアプリ内設定は、すべて<strong>お使いの端末内のみ</strong>で扱われます。これらの情報が開発者のサーバーに送信されることはありません。</p>
+
+      <h2>広告について（Google AdMob）</h2>
+      <p>本アプリはGoogle AdMobを通じて画面下部にバナー広告を表示しています。広告配信にあたり、Google及びその広告パートナーが端末の広告識別子等の情報を取得する場合があります。詳細はGoogleのプライバシーポリシーをご確認ください。</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a></li>
+        <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleパートナーによるデータの利用について</a></li>
+      </ul>
+
+      <h2>トラッキングの許諾（App Tracking Transparency）</h2>
+      <p>初回起動時、iOSのシステムダイアログにより、パーソナライズ広告のための端末トラッキングを許可するかどうかをお選びいただけます。許可しない場合でも、本アプリの全機能は変わらずご利用いただけます。設定はいつでも「設定」アプリ &gt; 「プライバシーとセキュリティ」&gt;「トラッキング」から変更できます。</p>
+
+      <h2>アプリ内課金について</h2>
+      <p>本アプリでは「広告を削除」（買い切り・非消耗型）をアプリ内課金としてご用意しています。購入処理はAppleのApp Store決済を通じて行われ、開発者が氏名・カード情報等の決済情報を取得することはありません。購入状況の確認・復元にはAppleのサインイン情報のみが使用されます。</p>
+
+      <h2>お子様のプライバシー</h2>
+      <p>本アプリは13歳未満のお子様を主な対象とはしておらず、開発者が意図的にお子様の個人情報を収集することはありません。</p>
+
+      <h2>ポリシーの変更</h2>
+      <p>本ポリシーの内容は、法令の変更やアプリ機能の追加に伴い、予告なく更新される場合があります。重要な変更がある場合は、本ページの更新日を変更してお知らせします。</p>
+
+      <h2>お問い合わせ</h2>
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        Shunsuke Takasu (Hazu Studio)&nbsp;&nbsp;
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-en" class="doc" hidden>
+      <h1>Privacy Policy</h1>
+      <div class="meta">Last updated: August 24, 2026</div>
+
+      <h2>Introduction</h2>
+      <p>The App is developed and operated by Shunsuke Takasu (operating as "Hazu Studio"; "we", "us"), and is called "DigiClock" (the "App"). This policy explains how information is handled. The App does not require account creation, and we do not directly collect personal information such as your name or email address.</p>
+
+      <h2>Information Stored In the App</h2>
+      <p>In-app settings such as your chosen display color are handled <strong>only on your device</strong>. None of this information is ever transmitted to our servers.</p>
+
+      <h2>Advertising (Google AdMob)</h2>
+      <p>The App displays a banner ad at the bottom of the screen through Google AdMob. To serve ads, Google and its advertising partners may collect information such as your device's advertising identifier. Please review Google's own privacy policy for details.</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+        <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data from partner sites</a></li>
+      </ul>
+
+      <h2>Tracking Permission (App Tracking Transparency)</h2>
+      <p>On first launch, iOS will show a system prompt asking whether you allow tracking for personalized advertising. Declining does not limit any feature of the App. You can change this choice at any time in Settings &gt; Privacy &amp; Security &gt; Tracking.</p>
+
+      <h2>In-App Purchase</h2>
+      <p>The App offers a one-time, non-consumable "Remove Ads" in-app purchase. Payment is processed entirely through Apple's App Store; we never receive your name, card details, or other payment information. Restoring or verifying your purchase relies solely on your Apple sign-in.</p>
+
+      <h2>Children's Privacy</h2>
+      <p>The App is not primarily directed at children under 13, and we do not knowingly collect personal information from children.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>This policy may be updated from time to time to reflect legal or feature changes. The date at the top of this page will be updated when meaningful changes are made.</p>
+
+      <h2>Contact</h2>
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        Shunsuke Takasu (Hazu Studio)&nbsp;&nbsp;
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-zh" class="doc" hidden>
+      <h1>隐私政策</h1>
+      <div class="meta">最后更新日期：2026年8月24日</div>
+
+      <h2>简介</h2>
+      <p>本应用由 Shunsuke Takasu（工作室名：Hazu Studio，以下称"我们"）开发并运营，应用名称为《DigiClock》（以下称"本应用"）。本政策说明本应用如何处理用户信息。本应用无需注册账号，我们不会直接收集您的姓名、电子邮箱等个人信息。</p>
+
+      <h2>应用内保存的信息</h2>
+      <p>您选择的显示颜色等应用内设置，均<strong>仅在您的设备本地</strong>处理，不会发送至我们的服务器。</p>
+
+      <h2>关于广告（Google AdMob）</h2>
+      <p>本应用通过 Google AdMob 在屏幕底部展示横幅广告。为投放广告，Google 及其广告合作伙伴可能会收集您设备的广告标识符等信息。详情请参阅 Google 的隐私政策。</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私政策</a></li>
+        <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">关于 Google 合作伙伴网站数据使用方式</a></li>
+      </ul>
+
+      <h2>跟踪权限（App 跟踪透明度）</h2>
+      <p>首次启动时，iOS 系统会弹出对话框，询问您是否允许用于个性化广告的设备跟踪。即使您选择拒绝，本应用的所有功能仍可正常使用。您可以随时在"设置" &gt; "隐私与安全性" &gt; "跟踪"中更改此选择。</p>
+
+      <h2>关于应用内购买</h2>
+      <p>本应用提供一次性、非消耗型的"移除广告"内购项目。付款完全通过 Apple App Store 处理，我们不会获取您的姓名、银行卡等支付信息。购买的验证与恢复仅依赖您的 Apple 登录信息。</p>
+
+      <h2>儿童隐私</h2>
+      <p>本应用并非主要面向13岁以下儿童，我们不会故意收集儿童的个人信息。</p>
+
+      <h2>政策变更</h2>
+      <p>本政策内容可能因法律法规变化或应用功能更新而进行调整，恕不另行通知。如有重大变更，本页面顶部的更新日期将随之更新。</p>
+
+      <h2>联系我们</h2>
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        Shunsuke Takasu (Hazu Studio)&nbsp;&nbsp;
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      &copy; 2026 Shunsuke Takasu (Hazu Studio)
+    </footer>
+  </div>
+
+  <script>
+    var buttons = {
+      ja: document.getElementById('btn-ja'),
+      en: document.getElementById('btn-en'),
+      zh: document.getElementById('btn-zh')
+    };
+    var docs = {
+      ja: document.getElementById('doc-ja'),
+      en: document.getElementById('doc-en'),
+      zh: document.getElementById('doc-zh')
+    };
+
+    function showLang(lang) {
+      Object.keys(docs).forEach(function (key) {
+        var isActive = key === lang;
+        docs[key].hidden = !isActive;
+        buttons[key].classList.toggle('active', isActive);
+        buttons[key].setAttribute('aria-selected', String(isActive));
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    }
+
+    Object.keys(buttons).forEach(function (lang) {
+      buttons[lang].addEventListener('click', function () { showLang(lang); });
+    });
+  </script>
+</body>
+</html>
