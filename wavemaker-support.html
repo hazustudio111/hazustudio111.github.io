@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>サポート / Support / 支持 — Pocket Ocean</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1b1f27;
+    --ink-soft: #4b5563;
+    --muted: #64707f;
+    --line: #e2e6ec;
+    --accent: #0891a8;
+    --accent-soft: #e2f6f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1517;
+      --panel: #161f22;
+      --ink: #eef4f5;
+      --ink-soft: #c3d1d3;
+      --muted: #8ba0a4;
+      --line: #263236;
+      --accent: #3fd0e0;
+      --accent-soft: #133238;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wave-mark {
+    flex: none;
+  }
+  .wave-mark path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .lang-toggle button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .lang-toggle button.active {
+    background: var(--panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .lang-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .lead {
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+
+  .faq-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .faq-item:first-of-type { border-top: none; padding-top: 0; }
+
+  .faq-item h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .faq-item p {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .contact-box {
+    margin-top: 40px;
+    padding: 20px 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .contact-box .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .contact-box p {
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .contact-box a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  footer.bottom {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <svg class="wave-mark" width="30" height="20" viewBox="0 0 30 20" aria-hidden="true">
+          <path d="M1 6 Q 6 1 11 6 T 21 6 T 29 6" />
+          <path d="M1 13 Q 6 8 11 13 T 21 13 T 29 13" opacity="0.55" />
+        </svg>
+        <span class="brand-name">Pocket Ocean</span>
+      </div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btn-ja" role="tab" aria-selected="true" class="active">JA</button>
+        <button id="btn-en" role="tab" aria-selected="false">EN</button>
+        <button id="btn-zh" role="tab" aria-selected="false">中文</button>
+      </div>
+    </header>
+
+    <section id="doc-ja" class="doc">
+      <h1>サポート</h1>
+      <p class="lead">アプリの概要と、お問い合わせ先をまとめました。</p>
+
+      <div class="faq-item">
+        <h2>「Pocket Ocean」はどんなアプリですか？</h2>
+        <p>波の音を完全に音声合成で生成する、環境音アプリです。録音サンプルを使わず、その場でずっと違う波を鳴らし続けるので、瞑想・集中・睡眠のお供に長時間お使いいただけます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>WAVE HEIGHTとWAVE INTERVALは何ですか？</h2>
+        <p>WAVE HEIGHTは波の大きさ、WAVE INTERVALは次の波が来るまでの間隔です。画面のスライダーとダイヤルでお好みに調整できます。AUTOをオンにすると自動で波を発生させ続けます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Timer機能の使い方は？</h2>
+        <p>WAVEパネルの「TIMER」から、指定した時間で自動的にフェードアウトして再生を終了できます。無料の場合は1回の利用ごとに広告視聴が必要ですが、「Wave Maker+」を購入すると無制限に使えます。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Ocean Cycle（CYCLEタブ）とは？</h2>
+        <p>時間の経過とともに波の高さ・間隔を自動で変化させる機能です。「Wave Maker+」の購入で解放され、長時間の作業や睡眠に合わせて海の様子がゆっくり移り変わります。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>広告を消すことはできますか？</h2>
+        <p>設定画面の「Remove Ads」または「Wave Maker+」の購入で、画面下部のバナー広告を完全に非表示にできます。一度購入すれば追加の支払いは発生しません。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>機種変更・再インストール後、購入した内容は引き継げますか？</h2>
+        <p>はい。設定画面の「Restore Purchases」をタップし、購入時と同じApple IDでサインインしていれば、購入状況を復元できます。</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>上記で解決しない不具合報告・ご要望は、こちらまでお気軽にご連絡ください。</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-en" class="doc" hidden>
+      <h1>Support</h1>
+      <p class="lead">A quick overview of the app, and how to reach us.</p>
+
+      <div class="faq-item">
+        <h2>What is "Pocket Ocean"?</h2>
+        <p>An ambient sound app that generates ocean wave sounds entirely through audio synthesis — no recorded samples. Every wave is different and it can run continuously for long stretches, making it well suited for meditation, focus, or sleep.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>What are WAVE HEIGHT and WAVE INTERVAL?</h2>
+        <p>WAVE HEIGHT controls how large each wave is, and WAVE INTERVAL controls the gap before the next one. Adjust them with the on-screen slider and dial. Turning on AUTO keeps waves coming continuously on their own.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>How does the Timer work?</h2>
+        <p>Tap "TIMER" on the WAVE panel to set a duration after which playback automatically fades out and stops. Free use requires watching an ad each time; purchasing "Wave Maker+" removes that limit entirely.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>What is Ocean Cycle (the CYCLE tab)?</h2>
+        <p>A feature that gradually evolves wave height and interval over time. It's unlocked with "Wave Maker+", letting the ocean's mood shift slowly over a long work or sleep session.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Can I remove the ads?</h2>
+        <p>Yes. Purchasing "Remove Ads" or "Wave Maker+" from Settings permanently hides the banner ad at the bottom of the screen. No further payment is required after purchase.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>If I get a new device or reinstall the app, will my purchases carry over?</h2>
+        <p>Yes. Tap "Restore Purchases" in Settings while signed in with the same Apple ID you used to purchase, and your purchases will be restored.</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>If this didn't answer your question, or you'd like to report a bug or request a feature, please reach out.</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="doc-zh" class="doc" hidden>
+      <h1>支持</h1>
+      <p class="lead">应用简介与联系方式。</p>
+
+      <div class="faq-item">
+        <h2>《Pocket Ocean》是一款什么样的应用？</h2>
+        <p>这是一款完全通过音频合成生成海浪声的环境音应用，不使用任何录制样本，每一次波浪都不同，可长时间持续播放，适合冥想、专注或助眠时使用。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>WAVE HEIGHT 和 WAVE INTERVAL 是什么？</h2>
+        <p>WAVE HEIGHT 控制每次波浪的大小，WAVE INTERVAL 控制下一次波浪出现的间隔。可通过屏幕上的滑块和旋钮自由调整。开启 AUTO 后会持续自动产生波浪。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>计时器（Timer）怎么用？</h2>
+        <p>在 WAVE 面板点击「TIMER」，设置时长后会在时间到达时自动淡出并停止播放。免费用户每次使用需观看一次广告；购买「Wave Maker+」后可无限次使用。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Ocean Cycle（CYCLE 标签页）是什么？</h2>
+        <p>该功能会让波浪的高度与间隔随时间缓慢变化。购买「Wave Maker+」后即可解锁，让海洋的状态在长时间工作或睡眠过程中慢慢转变。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>可以关闭广告吗？</h2>
+        <p>可以。在设置中购买「Remove Ads」或「Wave Maker+」后，将永久隐藏屏幕底部的横幅广告，无需额外付费。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>更换设备或重新安装后，已购买的内容还能恢复吗？</h2>
+        <p>可以。使用购买时的同一 Apple ID 登录后，在设置中点击「Restore Purchases」即可恢复购买记录。</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>如果以上内容未能解决您的问题，或您想反馈问题、提出建议，欢迎随时联系我们。</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      &copy; 2026 Shunsuke Takasu (Hazu Studio)
+    </footer>
+  </div>
+
+  <script>
+    var buttons = {
+      ja: document.getElementById('btn-ja'),
+      en: document.getElementById('btn-en'),
+      zh: document.getElementById('btn-zh')
+    };
+    var docs = {
+      ja: document.getElementById('doc-ja'),
+      en: document.getElementById('doc-en'),
+      zh: document.getElementById('doc-zh')
+    };
+
+    function showLang(lang) {
+      Object.keys(docs).forEach(function (key) {
+        var isActive = key === lang;
+        docs[key].hidden = !isActive;
+        buttons[key].classList.toggle('active', isActive);
+        buttons[key].setAttribute('aria-selected', String(isActive));
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    }
+
+    Object.keys(buttons).forEach(function (lang) {
+      buttons[lang].addEventListener('click', function () { showLang(lang); });
+    });
+  </script>
+</body>
+</html>
