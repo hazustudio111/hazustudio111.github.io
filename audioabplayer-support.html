@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Support — Audio AB Player</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1b1f27;
+    --ink-soft: #4b5563;
+    --muted: #64707f;
+    --line: #e2e6ec;
+    --accent: #e5700f;
+    --accent-soft: #fdeedd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0b0d;
+      --panel: #161619;
+      --ink: #f2f2f4;
+      --ink-soft: #c9c9d0;
+      --muted: #8f8f99;
+      --line: #2a2a30;
+      --accent: #ff8a2a;
+      --accent-soft: #3a2614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wave-mark {
+    flex: none;
+  }
+  .wave-mark path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .lang-toggle button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .lang-toggle button.active {
+    background: var(--panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .lang-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .meta {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 40px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  section.doc h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 40px 0 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  section.doc h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  section.doc p, section.doc li {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  section.doc ul {
+    margin: 8px 0;
+    padding-left: 1.3em;
+  }
+  section.doc li + li { margin-top: 6px; }
+
+  section.doc a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+  }
+  section.doc a:hover { text-decoration-color: var(--accent); }
+
+  .contact-box {
+    margin-top: 8px;
+    padding: 16px 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .contact-box .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  footer.bottom {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  [hidden] { display: none !important; }
+
+  .ab-mark { display: flex; gap: 4px; flex: none; }
+  .ab-mark span { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 28px;
+    border-radius: 5px; border: 2px solid; font: 700 14px -apple-system, BlinkMacSystemFont, sans-serif; }
+  .ab-mark .a { color: #ff801a; border-color: #ff801a; }
+  .ab-mark .b { color: #2194ff; border-color: #2194ff; }
+
+  .lead {
+    color: var(--ink-soft);
+    margin-bottom: 40px;
+  }
+
+  .faq-item {
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .faq-item:first-of-type { border-top: none; padding-top: 0; }
+
+  .faq-item h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .faq-item p {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 62ch;
+  }
+
+  .contact-box {
+    margin-top: 40px;
+    padding: 20px 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .contact-box .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .contact-box p {
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+  .contact-box a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  footer.bottom {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  [hidden] { display: none !important; }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="ab-mark" aria-hidden="true"><span class="a">A</span><span class="b">B</span></div>
+        <span class="brand-name">Audio AB Player</span>
+      </div>
+    </header>
+
+    <section class="doc">
+      <h1>Support</h1>
+      <p class="lead">How to use Audio AB Player, and how to reach us.</p>
+
+      <div class="faq-item">
+        <h2>What is Audio AB Player?</h2>
+        <p>A player for comparing two audio files side by side. Load one file into deck A and another into deck B; both play in sync on one timeline, and you switch between them instantly to hear the difference — for example two mixes, two masters, or a file before and after processing.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Which files can I use?</h2>
+        <p>WAV and AIFF (uncompressed PCM, integer or floating point), MP3, AAC (.m4a, .aac, .mp4 audio) and Apple Lossless (.m4a), mono or stereo. The two files may have different formats and sample rates. Copy-protected files (for example songs from Apple Music) cannot be opened.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>How do I load files?</h2>
+        <p>Tap LOAD / REPLACE on deck A or B and choose a file in the file picker (iCloud Drive, On My iPhone, and other locations shown there). Files are opened where they are; they are not copied into the App.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>How do I switch between A and B?</h2>
+        <p>Tap the A / B tiles at the bottom of the screen. Playback continues without stopping, both decks stay in sync, and the switch is click-free. The meter of the deck you are not hearing is shown dimmed.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>How does OFFSET work?</h2>
+        <p>OFFSET moves one deck in time against the other, so files that start at different points can be lined up. Choose a step size (1 sample up to 1 minute) and use − / + on deck A or B; + means that deck is heard later. RESET sets that deck's offset back to exactly zero.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>How does GAIN work?</h2>
+        <p>Use − / + to change each deck's level in 0.5 dB steps, from −24 dB to +12 dB, so both files can be compared at matching loudness.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>My MP3 is slightly offset from its WAV. Why?</h2>
+        <p>Some MP3 encoders add a few milliseconds of silence at the start (encoder delay). When the MP3 contains gapless information, it is removed automatically and the two line up exactly; otherwise the MP3 starts slightly late. Use OFFSET with a small step (1 sample or 1 ms) to line them up.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>How do I loop a section?</h2>
+        <p>While playing or paused, tap IN and OUT to set the loop at the playhead, then turn LOOP on. Tap ✎ to type exact IN / OUT times. A loop must be at least 50 ms long.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Does the App remember my last session?</h2>
+        <p>Yes, when “Auto Save (Last Session)” is on in Settings. The next time you open the App, your files, gain, offsets, loop and position are restored (paused). If a file has been moved or deleted, that deck stays empty with a message.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Does playback continue in the background?</h2>
+        <p>No. Playback stops when you leave the App or lock the screen.</p>
+      </div>
+
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        <p>If this didn't answer your question, or you'd like to report a bug or request a feature, please reach out.</p>
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+        <p><a href="audioabplayer-privacy.html">Privacy Policy</a></p>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      &copy; 2026 Shunsuke Takasu (Hazu Studio)
+    </footer>
+  </div>
+</body>
+</html>

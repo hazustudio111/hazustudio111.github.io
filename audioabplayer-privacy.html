@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — Audio AB Player</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --panel: #ffffff;
+    --ink: #1b1f27;
+    --ink-soft: #4b5563;
+    --muted: #64707f;
+    --line: #e2e6ec;
+    --accent: #e5700f;
+    --accent-soft: #fdeedd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0b0d;
+      --panel: #161619;
+      --ink: #f2f2f4;
+      --ink-soft: #c9c9d0;
+      --muted: #8f8f99;
+      --line: #2a2a30;
+      --accent: #ff8a2a;
+      --accent-soft: #3a2614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wave-mark {
+    flex: none;
+  }
+  .wave-mark path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .lang-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .lang-toggle button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .lang-toggle button.active {
+    background: var(--panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .lang-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  .meta {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    margin-bottom: 40px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  section.doc h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 40px 0 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  section.doc h2:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  section.doc p, section.doc li {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  section.doc ul {
+    margin: 8px 0;
+    padding-left: 1.3em;
+  }
+  section.doc li + li { margin-top: 6px; }
+
+  section.doc a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 2px;
+  }
+  section.doc a:hover { text-decoration-color: var(--accent); }
+
+  .contact-box {
+    margin-top: 8px;
+    padding: 16px 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .contact-box .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  footer.bottom {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  [hidden] { display: none !important; }
+
+  .ab-mark { display: flex; gap: 4px; flex: none; }
+  .ab-mark span { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 28px;
+    border-radius: 5px; border: 2px solid; font: 700 14px -apple-system, BlinkMacSystemFont, sans-serif; }
+  .ab-mark .a { color: #ff801a; border-color: #ff801a; }
+  .ab-mark .b { color: #2194ff; border-color: #2194ff; }
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="ab-mark" aria-hidden="true"><span class="a">A</span><span class="b">B</span></div>
+        <span class="brand-name">Audio AB Player</span>
+      </div>
+    </header>
+
+    <section class="doc">
+      <h1>Privacy Policy</h1>
+      <div class="meta">Last updated: December 24, 2026</div>
+
+      <h2>Introduction</h2>
+      <p>"Audio AB Player" (the "App") is developed and operated by Shunsuke Takasu (operating as "Hazu Studio"; "we", "us"). This policy explains how information is handled in the App. In short: <strong>the App does not collect any data.</strong> It has no account, no advertising, no analytics and no tracking, and it does not connect to the internet.</p>
+
+      <h2>Your Audio Files</h2>
+      <p>The App opens the audio files you choose (WAV, AIFF, MP3, AAC or Apple Lossless) through the iOS file picker (for example from iCloud Drive or On My iPhone). Files are read in place, <strong>only on your device</strong>, and are never uploaded or sent anywhere. To show waveforms quickly, the App keeps a small waveform summary of each file in its own cache on your device; iOS may clear this cache at any time.</p>
+
+      <h2>Information Stored on Your Device</h2>
+      <p>The App stores its settings (such as Waveform, Peak Hold and Meter Range) and, when "Auto Save (Last Session)" is on, your last session (a reference to the files you opened, gain, offsets, loop points and playback position) so it can be restored next time. This information stays <strong>only on your device</strong> and is never sent to us. You can turn Auto Save off in Settings; deleting the App removes all of this information.</p>
+      <p>The App's own documents folder is visible in the iOS Files app, so you can see and manage it there. The App does not upload anything from it.</p>
+
+      <h2>Purchase</h2>
+      <p>The App is a paid app sold through Apple's App Store. Payment is processed entirely by Apple; we never receive your name, card details or other payment information.</p>
+
+      <h2>Children's Privacy</h2>
+      <p>The App is not directed at children under 13, and it does not collect personal information from anyone.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>This policy may be updated to reflect legal or feature changes. The date at the top of this page will be updated when meaningful changes are made.</p>
+
+      <h2>Contact</h2>
+      <div class="contact-box">
+        <span class="label">Contact</span>
+        Shunsuke Takasu (Hazu Studio)&nbsp;&nbsp;
+        <a href="mailto:hazustudio111@gmail.com">hazustudio111@gmail.com</a>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      &copy; 2026 Shunsuke Takasu (Hazu Studio)
+    </footer>
+  </div>
+</body>
+</html>
