@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Sample files — Audio AB Player</title>
+<style>
+  :root { --bg:#f7f8fa; --panel:#fff; --ink:#1b1f27; --muted:#5b6472; --line:#e2e6ec; --accent:#e5700f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0b0d; --panel:#161619; --ink:#f2f2f4; --muted:#9a9aa4; --line:#2a2a30; --accent:#ff8a2a; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+  .wrap { max-width:640px; margin:0 auto; padding:40px 20px 72px; }
+  h1 { font-size:24px; margin:0 0 8px; }
+  p, li { color:var(--muted); font-size:15.5px; }
+  .file { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; color:var(--ink); text-decoration:none; }
+  .file b { color:var(--accent); }
+  .file span { display:block; color:var(--muted); font-size:13.5px; }
+  ol { padding-left:1.3em; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Audio AB Player — sample files</h1>
+    <p>Two versions of the same short demo track for trying the app: a mix (deck A) and a louder, brighter master (deck B). The audio is synthesized; it contains no recordings or third-party content.</p>
+    <a class="file" href="demo-mix-v3.wav" download><b>demo-mix-v3.wav</b><span>Deck A · WAV, 48 kHz / 24-bit · 30 s · 8.6 MB</span></a>
+    <a class="file" href="demo-master.m4a" download><b>demo-master.m4a</b><span>Deck B · AAC, 44.1 kHz · 30 s · 1 MB</span></a>
+    <h2 style="font-size:17px;margin-top:28px">How to use</h2>
+    <ol>
+      <li>On iPhone, tap each file above and choose Download. Safari saves it to Files › Downloads.</li>
+      <li>In Audio AB Player, tap LOAD / REPLACE on deck A and choose demo-mix-v3.wav; on deck B choose demo-master.m4a.</li>
+      <li>Press Play and tap the A / B tiles at the bottom to switch between the two versions.</li>
+    </ol>
+  </div>
+</body>
+</html>
